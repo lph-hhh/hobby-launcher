@@ -1,0 +1,13 @@
+{
+  "id": "internship-prep",
+  "name": "实习准备",
+  "version": "0.1.0",
+  "main": "index.html",
+  "keywords": ["intern", "career", "resume", "面试", "实习"],
+  "commands": [
+    { "name": "今日实习准备", "keyword": "intern.today", "entry": "today", "description": "打开今天的求职推进清单" },
+    { "name": "简历打磨", "keyword": "intern.resume", "entry": "resume", "description": "聚焦一段经历或项目描述" },
+    { "name": "面试训练", "keyword": "intern.interview", "entry": "interview", "description": "练习自我介绍、项目讲解和常见问题" }
+  ],
+  "permissions": ["storage", "notification"]
+}

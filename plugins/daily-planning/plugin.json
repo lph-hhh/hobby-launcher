@@ -1,0 +1,13 @@
+{
+  "id": "daily-planning",
+  "name": "日常企划",
+  "version": "0.1.0",
+  "main": "index.html",
+  "keywords": ["plan", "daily", "agenda", "企划", "日程"],
+  "commands": [
+    { "name": "今日企划", "keyword": "plan.today", "entry": "today", "description": "安排今天的时间块和优先级" },
+    { "name": "快速收集", "keyword": "plan.capture", "entry": "capture", "description": "收集临时想法和待处理事项" },
+    { "name": "夜间复盘", "keyword": "plan.review", "entry": "review", "description": "复盘今天的推进和阻塞" }
+  ],
+  "permissions": ["storage", "notification"]
+}

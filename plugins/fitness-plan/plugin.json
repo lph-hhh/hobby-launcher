@@ -1,0 +1,28 @@
+{
+  "id": "fitness-plan",
+  "name": "健身计划",
+  "version": "0.1.0",
+  "main": "index.html",
+  "keywords": ["fitness", "workout", "gym", "健身", "训练"],
+  "commands": [
+    {
+      "name": "今日健身计划",
+      "keyword": "fitness.today",
+      "entry": "today",
+      "description": "打开今天的训练安排"
+    },
+    {
+      "name": "动作记录",
+      "keyword": "fitness.log",
+      "entry": "log",
+      "description": "记录组数、重量和体感"
+    },
+    {
+      "name": "恢复检查",
+      "keyword": "fitness.recovery",
+      "entry": "recovery",
+      "description": "检查睡眠、酸痛和恢复状态"
+    }
+  ],
+  "permissions": ["storage", "notification"]
+}

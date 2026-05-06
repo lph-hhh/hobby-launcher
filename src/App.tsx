@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import { Clock3, Music2, Puzzle, Search } from "lucide-react";
+import {
+  BriefcaseBusiness,
+  CalendarCheck2,
+  Clock3,
+  Dumbbell,
+  Music2,
+  Puzzle,
+  Search,
+  Sparkles
+} from "lucide-react";
 import type { RegisteredCommand } from "../electron/plugin-types";
 
 type ShortcutStatus = {
@@ -8,6 +17,55 @@ type ShortcutStatus = {
   fallback: string;
   registered: boolean;
 };
+
+type HobbyModule = {
+  id: string;
+  title: string;
+  subtitle: string;
+  accent: string;
+  command: string;
+  icon: "music" | "fitness" | "career" | "plan";
+  stat: string;
+};
+
+const modules: HobbyModule[] = [
+  {
+    id: "music-maker",
+    title: "音乐制作",
+    subtitle: "8 小节 loop、作品复盘、声音实验",
+    accent: "amber",
+    command: "music.today",
+    icon: "music",
+    stat: "45 min"
+  },
+  {
+    id: "fitness-plan",
+    title: "健身计划",
+    subtitle: "训练安排、动作记录、恢复管理",
+    accent: "green",
+    command: "fitness.today",
+    icon: "fitness",
+    stat: "4 moves"
+  },
+  {
+    id: "internship-prep",
+    title: "实习准备",
+    subtitle: "简历、项目、投递、面试节奏",
+    accent: "blue",
+    command: "intern.today",
+    icon: "career",
+    stat: "3 tasks"
+  },
+  {
+    id: "daily-planning",
+    title: "日常企划",
+    subtitle: "每日目标、时间块、复盘与整理",
+    accent: "rose",
+    command: "plan.today",
+    icon: "plan",
+    stat: "1 day"
+  }
+];
 
 function scoreCommand(command: RegisteredCommand, query: string) {
   const text = `${command.name} ${command.keyword} ${command.pluginName} ${command.description ?? ""}`.toLowerCase();
@@ -26,6 +84,32 @@ function scoreCommand(command: RegisteredCommand, query: string) {
   }
 
   return 0;
+}
+
+function ModuleIcon({ type }: { type: HobbyModule["icon"] }) {
+  if (type === "music") {
+    return <Music2 size={22} />;
+  }
+
+  if (type === "fitness") {
+    return <Dumbbell size={22} />;
+  }
+
+  if (type === "career") {
+    return <BriefcaseBusiness size={22} />;
+  }
+
+  return <CalendarCheck2 size={22} />;
+}
+
+function CommandIcon({ pluginId }: { pluginId: string }) {
+  const module = modules.find((item) => item.id === pluginId);
+
+  if (module) {
+    return <ModuleIcon type={module.icon} />;
+  }
+
+  return <Clock3 size={20} />;
 }
 
 export function App() {
@@ -63,6 +147,13 @@ export function App() {
     }
   }
 
+  function runModule(module: HobbyModule) {
+    const command = commands.find((item) => item.keyword === module.command);
+    if (command) {
+      window.hobbyLauncher.runCommand(command.pluginId, command.entry);
+    }
+  }
+
   function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
     if (event.key === "ArrowDown") {
       event.preventDefault();
@@ -86,7 +177,7 @@ export function App() {
   if (!isElectron) {
     return (
       <main className="launcher">
-        <section className="searchPanel">
+        <section className="shell">
           <div className="brandRow">
             <div className="brandMark">
               <Puzzle size={19} />
@@ -99,7 +190,7 @@ export function App() {
 
           <div className="emptyState">
             <strong>Launch with Electron</strong>
-            <p>Run npm run dev in PowerShell. The real launcher is the desktop window; use Ctrl + Space to summon it.</p>
+            <p>Run npm run dev in PowerShell. The real launcher is the desktop window.</p>
           </div>
         </section>
       </main>
@@ -108,14 +199,20 @@ export function App() {
 
   return (
     <main className="launcher">
-      <section className="searchPanel">
-        <div className="brandRow">
-          <div className="brandMark">
-            <Puzzle size={19} />
+      <section className="shell">
+        <div className="topBar">
+          <div className="brandRow">
+            <div className="brandMark">
+              <Puzzle size={19} />
+            </div>
+            <div>
+              <h1>Hobby Launcher</h1>
+              <p>{shortcutStatus?.active || "Shortcut unavailable"}</p>
+            </div>
           </div>
-          <div>
-            <h1>Hobby Launcher</h1>
-            <p>{shortcutStatus?.active || "Shortcut unavailable"}</p>
+          <div className="todayBadge">
+            <Sparkles size={16} />
+            <span>今日兴趣操作台</span>
           </div>
         </div>
 
@@ -138,29 +235,51 @@ export function App() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Search plugins, commands, or hobbies"
+            placeholder="搜索模块、命令或今天要做的事"
           />
         </label>
 
-        <div className="commandList">
-          {filteredCommands.map((command, index) => (
-            <button
-              className={index === selectedIndex ? "command active" : "command"}
-              key={`${command.pluginId}:${command.entry}`}
-              onMouseEnter={() => setSelectedIndex(index)}
-              onClick={() => window.hobbyLauncher.runCommand(command.pluginId, command.entry)}
-            >
-              <span className="commandIcon">
-                {command.pluginId.includes("music") ? <Music2 size={20} /> : <Clock3 size={20} />}
+        <div className="moduleGrid">
+          {modules.map((module) => (
+            <button className={`moduleCard ${module.accent}`} key={module.id} onClick={() => runModule(module)}>
+              <span className="moduleIcon">
+                <ModuleIcon type={module.icon} />
               </span>
-              <span className="commandCopy">
-                <strong>{command.name}</strong>
-                <small>
-                  {command.pluginName} / {command.keyword}
-                </small>
+              <span className="moduleBody">
+                <strong>{module.title}</strong>
+                <small>{module.subtitle}</small>
               </span>
+              <span className="moduleStat">{module.stat}</span>
             </button>
           ))}
+        </div>
+
+        <div className="commandSection">
+          <div className="sectionHeader">
+            <span>Commands</span>
+            <small>{filteredCommands.length} available</small>
+          </div>
+
+          <div className="commandList">
+            {filteredCommands.map((command, index) => (
+              <button
+                className={index === selectedIndex ? "command active" : "command"}
+                key={`${command.pluginId}:${command.entry}`}
+                onMouseEnter={() => setSelectedIndex(index)}
+                onClick={() => window.hobbyLauncher.runCommand(command.pluginId, command.entry)}
+              >
+                <span className="commandIcon">
+                  <CommandIcon pluginId={command.pluginId} />
+                </span>
+                <span className="commandCopy">
+                  <strong>{command.name}</strong>
+                  <small>
+                    {command.pluginName} / {command.keyword}
+                  </small>
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
     </main>

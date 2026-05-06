@@ -15,10 +15,11 @@ A local-first desktop launcher for building hobbies, with a uTools-style plugin 
   - `window.hobby.storage.get`
   - `window.hobby.storage.set`
   - `window.hobby.notification.show`
-- Built-in `music-maker` plugin:
-  - Daily music practice
-  - New 8-bar loop
-  - Project review
+- Four built-in modules:
+  - Music production
+  - Fitness plan
+  - Internship prep
+  - Daily planning
 
 ## Run
 
@@ -50,6 +51,9 @@ music
 music.today
 music.loop
 music.review
+fitness.today
+intern.today
+plan.today
 ```
 
 ## Build
@@ -64,6 +68,9 @@ npm start
 ```text
 plugins/
   music-maker/
+  fitness-plan/
+  internship-prep/
+  daily-planning/
     plugin.json
     index.html
     style.css
