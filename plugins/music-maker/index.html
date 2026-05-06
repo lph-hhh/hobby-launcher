@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>音乐制作训练</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="plugin">
+      <header>
+        <span>音乐制作训练</span>
+        <h1 id="title">今日音乐练习</h1>
+      </header>
+
+      <section class="focus">
+        <div>
+          <small>今日目标</small>
+          <strong id="goal">45 分钟内导出一个 8 小节 loop</strong>
+        </div>
+        <button id="start">开始 45:00</button>
+      </section>
+
+      <section class="tracks">
+        <article>
+          <strong>Drums</strong>
+          <p>先用现成鼓组，目标是让律动站起来。</p>
+        </article>
+        <article>
+          <strong>Bass</strong>
+          <p>只跟根音走也可以，先建立低频骨架。</p>
+        </article>
+        <article>
+          <strong>Chords</strong>
+          <p>用 2-4 个和弦循环，不追求复杂。</p>
+        </article>
+        <article>
+          <strong>Melody</strong>
+          <p>写一个能哼出来的 1-2 小节动机。</p>
+        </article>
+      </section>
+
+      <section class="review">
+        <label>
+          哪里最好听？
+          <textarea placeholder="比如：副歌的 bass 和鼓贴合了"></textarea>
+        </label>
+        <label>
+          下一次只改进什么？
+          <textarea placeholder="比如：hi-hat 太单调，下次只练鼓组变化"></textarea>
+        </label>
+      </section>
+    </main>
+    <script src="./main.js"></script>
+  </body>
+</html>

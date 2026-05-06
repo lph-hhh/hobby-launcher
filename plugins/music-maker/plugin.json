@@ -1,0 +1,28 @@
+{
+  "id": "music-maker",
+  "name": "音乐制作训练",
+  "version": "0.1.0",
+  "main": "index.html",
+  "keywords": ["music", "beat", "作曲", "编曲", "音乐"],
+  "commands": [
+    {
+      "name": "今日音乐练习",
+      "keyword": "music.today",
+      "entry": "today",
+      "description": "打开今天的 45 分钟音乐制作训练"
+    },
+    {
+      "name": "新建 8 小节 Loop",
+      "keyword": "music.loop",
+      "entry": "loop",
+      "description": "快速开始一个鼓、贝斯、和弦、旋律的小作品"
+    },
+    {
+      "name": "作品复盘",
+      "keyword": "music.review",
+      "entry": "review",
+      "description": "记录哪里好听、哪里难听、下一首改进什么"
+    }
+  ],
+  "permissions": ["storage", "notification"]
+}
