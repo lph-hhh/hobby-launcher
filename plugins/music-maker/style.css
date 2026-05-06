@@ -35,6 +35,7 @@ button {
 .roadmapPanel,
 .layout,
 .dayHeader,
+.syncPanel,
 article,
 .noteBox {
   border: 1px solid rgba(246, 243, 237, 0.12);
@@ -310,6 +311,101 @@ button {
   gap: 10px;
 }
 
+.syncPanel {
+  padding: 15px;
+  background: #151a22;
+}
+
+.syncHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.syncHeader span {
+  color: #8f99a8;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.syncHeader h3 {
+  margin: 4px 0 0;
+  font-size: 17px;
+}
+
+.syncHeader small {
+  max-width: 440px;
+  text-align: right;
+}
+
+.loopGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.loopCard {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid rgba(246, 243, 237, 0.1);
+  border-radius: 8px;
+  background: #11161d;
+}
+
+.loopTitle {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.loopTitle strong {
+  color: #ffd166;
+  font-size: 14px;
+}
+
+.loopTitle small {
+  line-height: 1.45;
+}
+
+.loopSteps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.loopCheck {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-height: 102px;
+  padding: 10px;
+  border: 1px solid rgba(246, 243, 237, 0.08);
+  border-radius: 8px;
+  color: #a8b2c2;
+  background: #151a22;
+  line-height: 1.45;
+}
+
+.loopCheck input {
+  width: 16px;
+  height: 16px;
+  accent-color: #ffd166;
+}
+
+.loopCheck b {
+  color: #f6f3ed;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.loopCheck.done {
+  border-color: rgba(94, 224, 160, 0.34);
+  background: rgba(94, 224, 160, 0.06);
+}
+
 article {
   min-height: 166px;
   padding: 15px;
@@ -392,5 +488,19 @@ textarea {
 
   .resources {
     grid-template-columns: 1fr;
+  }
+
+  .loopCard,
+  .loopSteps {
+    grid-template-columns: 1fr;
+  }
+
+  .syncHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .syncHeader small {
+    text-align: left;
   }
 }

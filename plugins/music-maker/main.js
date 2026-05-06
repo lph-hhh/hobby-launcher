@@ -228,6 +228,7 @@ const timeline = [
 let currentDayIndex = 0;
 let completedDays = new Set();
 const notesByDay = {};
+const loopProgressByDay = {};
 
 const timelineEl = document.querySelector("#timeline");
 const dayTagEl = document.querySelector("#dayTag");
@@ -236,6 +237,7 @@ const dayPromiseEl = document.querySelector("#dayPromise");
 const progressLabelEl = document.querySelector("#progressLabel");
 const progressFillEl = document.querySelector("#progressFill");
 const notesEl = document.querySelector("#notes");
+const learnMakeLoopsEl = document.querySelector("#learnMakeLoops");
 
 function renderList(selector, items, ordered = false) {
   const root = document.querySelector(selector);
@@ -265,11 +267,88 @@ function renderResources(resources) {
   });
 }
 
+function createLearnMakeLoops(item) {
+  const resourceTitles = item.resources.map(([title]) => title);
+  return [
+    {
+      title: "Loop 1: Learn the core idea",
+      purpose: item.goals[0] || item.promise,
+      learn: `Open ${resourceTitles[0] || "today's reference"} for 5-8 minutes. Stop as soon as you understand the first useful action.`,
+      make: item.steps[0] || "Do the smallest matching action inside your DAW.",
+      check: item.review[0] || "Listen once and decide whether the result is moving in the right direction.",
+      note: "Write one sentence about what changed after doing it."
+    },
+    {
+      title: "Loop 2: Apply one tool",
+      purpose: item.tools.slice(0, 2).join(" / ") || "Use today's main tool.",
+      learn: `Look up ${item.tools[0] || "the main tool"} only enough to use it once.`,
+      make: item.steps[1] || item.steps[0] || "Apply the tool to the current loop.",
+      check: item.review[1] || item.review[0] || "A/B listen before and after the change.",
+      note: "Record whether the tool helped, hurt, or did nothing."
+    },
+    {
+      title: "Loop 3: Produce the artifact",
+      purpose: item.deliverables[0] || "Export today's result.",
+      learn: `Use ${resourceTitles[1] || "the DAW manual"} only if you are blocked on exporting or arranging.`,
+      make: item.steps[item.steps.length - 1] || "Export the day's result.",
+      check: `Confirm you created: ${item.deliverables[0] || "one finished artifact"}.`,
+      note: "Write the next single improvement for tomorrow."
+    }
+  ];
+}
+
+function getLoopKey(day, loopIndex, step) {
+  return `${day}:${loopIndex}:${step}`;
+}
+
+function renderLearnMakeLoops(item) {
+  const loops = createLearnMakeLoops(item);
+  const progress = loopProgressByDay[item.day] || {};
+  learnMakeLoopsEl.innerHTML = "";
+
+  loops.forEach((loop, loopIndex) => {
+    const card = document.createElement("div");
+    card.className = "loopCard";
+
+    const title = document.createElement("div");
+    title.className = "loopTitle";
+    title.innerHTML = `<strong>${loop.title}</strong><small>${loop.purpose}</small>`;
+
+    const steps = document.createElement("div");
+    steps.className = "loopSteps";
+
+    [
+      ["learn", "Learn", loop.learn],
+      ["make", "Make", loop.make],
+      ["check", "Check", loop.check],
+      ["note", "Note", loop.note]
+    ].forEach(([stepKey, label, copy]) => {
+      const key = getLoopKey(item.day, loopIndex, stepKey);
+      const isDone = Boolean(progress[key]);
+      const step = document.createElement("label");
+      step.className = `loopCheck${isDone ? " done" : ""}`;
+      step.innerHTML = `<input type="checkbox" ${isDone ? "checked" : ""} /><b>${label}</b><span>${copy}</span>`;
+      const input = step.querySelector("input");
+      input.addEventListener("change", () => {
+        loopProgressByDay[item.day] = loopProgressByDay[item.day] || {};
+        loopProgressByDay[item.day][key] = input.checked;
+        step.classList.toggle("done", input.checked);
+        saveState();
+      });
+      steps.appendChild(step);
+    });
+
+    card.append(title, steps);
+    learnMakeLoopsEl.appendChild(card);
+  });
+}
+
 function saveState() {
   window.hobby?.storage.set("music.timeline", {
     currentDayIndex,
     completedDays: [...completedDays],
-    notesByDay
+    notesByDay,
+    loopProgressByDay
   });
 }
 
@@ -316,6 +395,7 @@ function render() {
   renderList("#steps", item.steps, true);
   renderList("#deliverables", item.deliverables);
   renderList("#reviewQuestions", item.review);
+  renderLearnMakeLoops(item);
   renderResources(item.resources);
   renderTimeline();
 }
@@ -350,6 +430,7 @@ window.hobby?.storage.get("music.timeline").then((state) => {
     currentDayIndex = state.currentDayIndex || 0;
     completedDays = new Set(state.completedDays || []);
     Object.assign(notesByDay, state.notesByDay || {});
+    Object.assign(loopProgressByDay, state.loopProgressByDay || {});
   }
   render();
 });
