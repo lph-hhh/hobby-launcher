@@ -28,11 +28,14 @@ type HobbyModule = {
   stat: string;
 };
 
+const todayLabel = "\u4eca\u65e5\u5174\u8da3\u64cd\u4f5c\u53f0";
+const searchPlaceholder = "\u641c\u7d22\u6a21\u5757\u3001\u547d\u4ee4\u6216\u4eca\u5929\u8981\u505a\u7684\u4e8b";
+
 const modules: HobbyModule[] = [
   {
     id: "music-maker",
-    title: "音乐制作",
-    subtitle: "8 小节 loop、作品复盘、声音实验",
+    title: "\u97f3\u4e50\u5236\u4f5c",
+    subtitle: "8 \u5c0f\u8282 loop, \u4f5c\u54c1\u590d\u76d8, \u58f0\u97f3\u5b9e\u9a8c",
     accent: "amber",
     command: "music.today",
     icon: "music",
@@ -40,8 +43,8 @@ const modules: HobbyModule[] = [
   },
   {
     id: "fitness-plan",
-    title: "健身计划",
-    subtitle: "训练安排、动作记录、恢复管理",
+    title: "\u5065\u8eab\u8ba1\u5212",
+    subtitle: "\u8bad\u7ec3\u5b89\u6392, \u52a8\u4f5c\u8bb0\u5f55, \u6062\u590d\u7ba1\u7406",
     accent: "green",
     command: "fitness.today",
     icon: "fitness",
@@ -49,8 +52,8 @@ const modules: HobbyModule[] = [
   },
   {
     id: "internship-prep",
-    title: "实习准备",
-    subtitle: "简历、项目、投递、面试节奏",
+    title: "\u5b9e\u4e60\u51c6\u5907",
+    subtitle: "\u7b80\u5386, \u9879\u76ee, \u6295\u9012, \u9762\u8bd5\u8282\u594f",
     accent: "blue",
     command: "intern.today",
     icon: "career",
@@ -58,8 +61,8 @@ const modules: HobbyModule[] = [
   },
   {
     id: "daily-planning",
-    title: "日常企划",
-    subtitle: "每日目标、时间块、复盘与整理",
+    title: "\u65e5\u5e38\u4f01\u5212",
+    subtitle: "\u6bcf\u65e5\u76ee\u6807, \u65f6\u95f4\u5757, \u590d\u76d8\u4e0e\u6574\u7406",
     accent: "rose",
     command: "plan.today",
     icon: "plan",
@@ -212,7 +215,7 @@ export function App() {
           </div>
           <div className="todayBadge">
             <Sparkles size={16} />
-            <span>今日兴趣操作台</span>
+            <span>{todayLabel}</span>
           </div>
         </div>
 
@@ -235,7 +238,7 @@ export function App() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="搜索模块、命令或今天要做的事"
+            placeholder={searchPlaceholder}
           />
         </label>
 

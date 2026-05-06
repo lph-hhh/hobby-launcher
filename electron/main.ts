@@ -43,13 +43,19 @@ async function waitForDevServer() {
 
 async function createLauncherWindow() {
   launcherWindow = new BrowserWindow({
-    width: isDev ? 900 : 720,
-    height: isDev ? 650 : 520,
+    width: 920,
+    height: 680,
     show: false,
-    frame: isDev,
-    resizable: isDev,
-    alwaysOnTop: !isDev,
-    backgroundColor: "#101216",
+    frame: false,
+    resizable: false,
+    movable: true,
+    minimizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    alwaysOnTop: true,
+    hasShadow: true,
+    transparent: true,
+    backgroundColor: "#00000000",
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
@@ -71,9 +77,7 @@ async function createLauncherWindow() {
   }
 
   launcherWindow.on("blur", () => {
-    if (!isDev) {
-      launcherWindow?.hide();
-    }
+    launcherWindow?.hide();
   });
 }
 
