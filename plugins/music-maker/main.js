@@ -284,7 +284,16 @@ function renderTimeline() {
     ]
       .filter(Boolean)
       .join(" ");
-    button.innerHTML = `<strong>Day ${item.day}</strong><small>${item.title}</small>`;
+    const preview = item.promise || item.goals?.[0] || "";
+    button.innerHTML = `
+      <strong>${item.day}</strong>
+      <small>Day ${item.day}</small>
+      <span class="nodePreview">
+        <b>Day ${item.day}: ${item.title}</b>
+        <span>${preview}</span>
+      </span>
+    `;
+    button.setAttribute("aria-label", `Open Day ${item.day}: ${item.title}`);
     button.addEventListener("click", () => {
       currentDayIndex = index;
       render();
