@@ -3,26 +3,77 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>健身计划</title>
+    <title>Fitness Sprint</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <main class="page">
-      <header>
-        <span>Fitness Plan</span>
-        <h1 id="title">今日健身计划</h1>
+    <main class="plugin">
+      <header class="hero">
+        <div>
+          <span class="eyebrow">Fitness Plan Sprint</span>
+          <h1>14-day training foundation</h1>
+          <p>Build a repeatable workout rhythm through short sessions, logs, and recovery checks.</p>
+        </div>
+        <div class="heroPanel">
+          <small>Outcome</small>
+          <strong>Finish 8-10 workouts and leave with a stable weekly routine.</strong>
+        </div>
       </header>
-      <section class="hero">
-        <strong id="goal">完成 4 个动作，留下 2 次力竭余量</strong>
-        <button id="done">Mark done</button>
+
+      <section class="toolbar">
+        <button id="prevDay">Previous</button>
+        <div class="progress">
+          <span id="progressLabel">Day 1 / 14</span>
+          <div class="progressTrack"><div id="progressFill"></div></div>
+        </div>
+        <button id="nextDay">Next</button>
       </section>
-      <section class="grid">
-        <article><strong>Warm-up</strong><p>动态拉伸 6 分钟，轻重量激活目标肌群。</p></article>
-        <article><strong>Main lifts</strong><p>深蹲 / 推 / 拉任选主项，记录重量和体感。</p></article>
-        <article><strong>Accessory</strong><p>补 2 个辅助动作，控制动作质量。</p></article>
-        <article><strong>Recovery</strong><p>训练后记录睡眠、酸痛、能量水平。</p></article>
+
+      <section class="roadmapPanel">
+        <div class="roadmapHeader">
+          <span>14-day roadmap</span>
+          <small>Hover for a preview. Click to open the training day.</small>
+        </div>
+        <div class="timeline" id="timeline"></div>
       </section>
-      <textarea placeholder="今天的训练记录..."></textarea>
+
+      <section class="layout">
+        <section class="detail">
+          <div class="dayHeader">
+            <span id="dayTag">Day 1</span>
+            <h2 id="dayTitle"></h2>
+            <p id="dayPromise"></p>
+          </div>
+
+          <section class="syncPanel">
+            <div class="syncHeader">
+              <div>
+                <span>Learn & Train</span>
+                <h3>同步训练循环</h3>
+              </div>
+              <small>Learn the cue, perform the set, check body feedback, then write one adjustment.</small>
+            </div>
+            <div id="learnMakeLoops" class="loopGrid"></div>
+          </section>
+
+          <div class="detailGrid">
+            <article><h3>Today's goals</h3><ul id="goals"></ul></article>
+            <article><h3>Tools</h3><ul id="tools"></ul></article>
+            <article class="wide"><h3>Steps</h3><ol id="steps"></ol></article>
+            <article><h3>Deliverables</h3><ul id="deliverables"></ul></article>
+            <article><h3>Review questions</h3><ul id="reviewQuestions"></ul></article>
+            <article class="wide"><h3>References</h3><div id="resources" class="resources"></div></article>
+          </div>
+
+          <section class="noteBox">
+            <label>
+              Workout log
+              <textarea id="notes" placeholder="Exercises / sets / reps / weight / RPE / recovery note"></textarea>
+            </label>
+            <button id="completeDay">Mark this day complete</button>
+          </section>
+        </section>
+      </section>
     </main>
     <script src="./main.js"></script>
   </body>

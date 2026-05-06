@@ -1,17 +1,36 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>日常企划</title><link rel="stylesheet" href="./style.css" /></head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Planning Sprint</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
   <body>
-    <main class="page">
-      <header><span>Daily Planning</span><h1 id="title">今日企划</h1></header>
-      <section class="hero"><strong id="goal">选 3 件真正重要的事，安排时间块</strong><button id="done">Mark done</button></section>
-      <section class="grid">
-        <article><strong>Priority</strong><p>今天最重要的一件事是什么？先写下来。</p></article>
-        <article><strong>Time block</strong><p>给学习、训练、休息分别留出明确时间。</p></article>
-        <article><strong>Capture</strong><p>临时想法先收集，不马上打断当前任务。</p></article>
-        <article><strong>Review</strong><p>晚上只复盘完成、阻塞、明天第一步。</p></article>
-      </section>
-      <textarea placeholder="今天的企划..."></textarea>
+    <main class="plugin">
+      <header class="hero">
+        <div>
+          <span class="eyebrow">Daily Planning Sprint</span>
+          <h1>14-day daily operating system</h1>
+          <p>Build a lightweight planning rhythm that connects goals, time blocks, capture, and review.</p>
+        </div>
+        <div class="heroPanel"><small>Outcome</small><strong>Leave with a repeatable daily plan and evening review loop.</strong></div>
+      </header>
+      <section class="toolbar"><button id="prevDay">Previous</button><div class="progress"><span id="progressLabel">Day 1 / 14</span><div class="progressTrack"><div id="progressFill"></div></div></div><button id="nextDay">Next</button></section>
+      <section class="roadmapPanel"><div class="roadmapHeader"><span>14-day roadmap</span><small>Hover for preview. Click to open the day.</small></div><div class="timeline" id="timeline"></div></section>
+      <section class="layout"><section class="detail">
+        <div class="dayHeader"><span id="dayTag">Day 1</span><h2 id="dayTitle"></h2><p id="dayPromise"></p></div>
+        <section class="syncPanel"><div class="syncHeader"><div><span>Plan & Act</span><h3>同步企划循环</h3></div><small>Plan one small block, execute it, check friction, then write the next adjustment.</small></div><div id="learnMakeLoops" class="loopGrid"></div></section>
+        <div class="detailGrid">
+          <article><h3>Today's goals</h3><ul id="goals"></ul></article>
+          <article><h3>Tools</h3><ul id="tools"></ul></article>
+          <article class="wide"><h3>Steps</h3><ol id="steps"></ol></article>
+          <article><h3>Deliverables</h3><ul id="deliverables"></ul></article>
+          <article><h3>Review questions</h3><ul id="reviewQuestions"></ul></article>
+          <article class="wide"><h3>References</h3><div id="resources" class="resources"></div></article>
+        </div>
+        <section class="noteBox"><label>Daily planning log<textarea id="notes" placeholder="Top 3 / time blocks / inbox / review / tomorrow first step"></textarea></label><button id="completeDay">Mark this day complete</button></section>
+      </section></section>
     </main>
     <script src="./main.js"></script>
   </body>

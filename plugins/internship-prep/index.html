@@ -1,17 +1,36 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>实习准备</title><link rel="stylesheet" href="./style.css" /></head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internship Sprint</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
   <body>
-    <main class="page">
-      <header><span>Internship Prep</span><h1 id="title">今日实习准备</h1></header>
-      <section class="hero"><strong id="goal">推进 3 个小任务，不追求一次做完</strong><button id="done">Mark done</button></section>
-      <section class="grid">
-        <article><strong>Resume</strong><p>优化一条经历，补充结果、指标和技术关键词。</p></article>
-        <article><strong>Project</strong><p>准备一个项目讲解：背景、方案、难点、结果。</p></article>
-        <article><strong>Delivery</strong><p>投递或收藏 3 个岗位，记录 JD 关键词。</p></article>
-        <article><strong>Interview</strong><p>练 10 分钟自我介绍或一道常见问题。</p></article>
-      </section>
-      <textarea placeholder="今天推进了什么？下一步是什么？"></textarea>
+    <main class="plugin">
+      <header class="hero">
+        <div>
+          <span class="eyebrow">Internship Prep Sprint</span>
+          <h1>14-day internship launchpad</h1>
+          <p>Turn resume, projects, applications, and interviews into small daily outputs.</p>
+        </div>
+        <div class="heroPanel"><small>Outcome</small><strong>Leave with a sharper resume, project pitch, tracker, and interview rhythm.</strong></div>
+      </header>
+      <section class="toolbar"><button id="prevDay">Previous</button><div class="progress"><span id="progressLabel">Day 1 / 14</span><div class="progressTrack"><div id="progressFill"></div></div></div><button id="nextDay">Next</button></section>
+      <section class="roadmapPanel"><div class="roadmapHeader"><span>14-day roadmap</span><small>Hover for preview. Click to open the day.</small></div><div class="timeline" id="timeline"></div></section>
+      <section class="layout"><section class="detail">
+        <div class="dayHeader"><span id="dayTag">Day 1</span><h2 id="dayTitle"></h2><p id="dayPromise"></p></div>
+        <section class="syncPanel"><div class="syncHeader"><div><span>Learn & Apply</span><h3>同步求职循环</h3></div><small>Read one example, edit one asset, check clarity, then note the next action.</small></div><div id="learnMakeLoops" class="loopGrid"></div></section>
+        <div class="detailGrid">
+          <article><h3>Today's goals</h3><ul id="goals"></ul></article>
+          <article><h3>Tools</h3><ul id="tools"></ul></article>
+          <article class="wide"><h3>Steps</h3><ol id="steps"></ol></article>
+          <article><h3>Deliverables</h3><ul id="deliverables"></ul></article>
+          <article><h3>Review questions</h3><ul id="reviewQuestions"></ul></article>
+          <article class="wide"><h3>References</h3><div id="resources" class="resources"></div></article>
+        </div>
+        <section class="noteBox"><label>Prep log<textarea id="notes" placeholder="Resume edits / applications / interview notes / next action"></textarea></label><button id="completeDay">Mark this day complete</button></section>
+      </section></section>
     </main>
     <script src="./main.js"></script>
   </body>
